@@ -39,6 +39,6 @@ jobs:
         run: npm install -g jshint
       - name: Run Linter
         run: |
-          echo '{"esversion": 11, "asi": true, "node": true}' > /tmp/jshint.json
+          echo '{"esversion": 11, "asi": true, "sub": true,"node": true}' > /tmp/jshint.json
           jshint --config /tmp/jshint.json server/database/*.js
           echo "Linted all the js files successfully"
