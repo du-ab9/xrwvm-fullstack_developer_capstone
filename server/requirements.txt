@@ -1,5 +1,5 @@
 requests
-Django
+Django>=4.2,<5
 Pillow
 gunicorn
 python-dotenv
