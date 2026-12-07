@@ -1,0 +1,44 @@
+name: Lint Code
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  lint_python:
+    name: Lint Python Files
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install flake8
+      - name: Print working directory
+        run: pwd
+      - name: Run Linter
+        run: |
+          flake8 --max-line-length=120 server/djangoapp server/djangoproj
+          echo "Linted all the python files successfully"
+
+  lint_js:
+    name: Lint JavaScript Files
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install JSHint
+        run: npm install -g jshint
+      - name: Run Linter
+        run: |
+          echo '{"esversion": 11, "asi": true, "node": true}' > /tmp/jshint.json
+          jshint --config /tmp/jshint.json server/database/*.js
+          echo "Linted all the js files successfully"
